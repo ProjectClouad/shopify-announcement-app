@@ -29,8 +29,13 @@ function makeDevServerV5Compatible(devServerConfig) {
         : "http";
   compatibleConfig.headers = {
     ...compatibleConfig.headers,
-    "Cross-Origin-Resource-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "cross-origin",
+    // Allow Shopify Admin to embed this app inside an iframe
+    "Content-Security-Policy":
+      "frame-ancestors https://*.myshopify.com https://admin.shopify.com",
   };
+  // Remove X-Frame-Options so Shopify Admin iframe is not blocked
+  delete compatibleConfig.headers["X-Frame-Options"];
 
   if (onBeforeSetupMiddleware || setupMiddlewares) {
     compatibleConfig.setupMiddlewares = (middlewares, devServer) => {

@@ -45,6 +45,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def allow_shopify_iframe(request, call_next):
+    """Allow this admin app to be embedded inside the Shopify Admin iframe."""
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "frame-ancestors https://*.myshopify.com https://admin.shopify.com"
+    )
+    response.headers.pop("X-Frame-Options", None)
+    return response
+
 mongo_client = AsyncIOMotorClient(MONGO_URL)
 db = mongo_client[DB_NAME]
 announcements = db["announcements"]
