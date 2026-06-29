@@ -53,7 +53,8 @@ async def allow_shopify_iframe(request, call_next):
     response.headers["Content-Security-Policy"] = (
         "frame-ancestors https://*.myshopify.com https://admin.shopify.com"
     )
-    response.headers.pop("X-Frame-Options", None)
+    if "x-frame-options" in response.headers:
+        del response.headers["x-frame-options"]
     return response
 
 mongo_client = AsyncIOMotorClient(MONGO_URL)
