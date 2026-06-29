@@ -117,28 +117,30 @@ function App() {
                 </Banner>
               )}
 
-              <TextField
-                label="Announcement text"
-                value={text}
-                onChange={setText}
-                autoComplete="off"
-                multiline={2}
-                maxLength={500}
-                showCharacterCount
-                placeholder="e.g. Free shipping on orders over $50"
-                helpText="This text is stored in MongoDB (audit log) and synced to the Shopify Shop metafield 'my_app.announcement'."
-                data-testid="announcement-text-input"
-              />
+              <div data-testid="announcement-text-input">
+                <TextField
+                  label="Announcement text"
+                  value={text}
+                  onChange={setText}
+                  autoComplete="off"
+                  multiline={2}
+                  maxLength={500}
+                  showCharacterCount
+                  placeholder="e.g. Free shipping on orders over $50"
+                  helpText="This text is stored in MongoDB (audit log) and synced to the Shopify Shop metafield 'my_app.announcement'."
+                />
+              </div>
 
               <InlineStack align="end" gap="200">
-                <Button
-                  variant="primary"
-                  loading={loading}
-                  onClick={handleSave}
-                  data-testid="announcement-save-btn"
-                >
-                  Save announcement
-                </Button>
+                <div data-testid="announcement-save-btn">
+                  <Button
+                    variant="primary"
+                    loading={loading}
+                    onClick={handleSave}
+                  >
+                    Save announcement
+                  </Button>
+                </div>
               </InlineStack>
             </BlockStack>
           </Card>
