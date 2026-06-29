@@ -1,0 +1,29 @@
+{
+  "summary": "First-finish smoke test of Shopify Announcement App (FastAPI mirror + Polaris React UI). All 4 backend endpoints pass with correct contract; Shopify sync correctly returns ok:false, skipped:true, reason mentions 'credentials not configured'. Full UI save flow validated end-to-end: textarea fill -> Save -> warning banner -> Current value updated -> new entry in audit history with 'Local only' badge.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/health -> 200 {ok:true, service:'shopify-announcement'}",
+    "GET /api/announcement -> 200 returns latest doc (or null on empty)",
+    "POST /api/announcement valid text -> 200, announcement.syncedToShopify=false, syncError mentions 'credentials not configured', sync.ok=false, sync.skipped=true",
+    "POST /api/announcement empty text -> 422 string_too_short",
+    "POST /api/announcement >500 chars -> 422 string_too_long",
+    "GET /api/announcement/history -> 200 items sorted desc, each item has id/text/syncedToShopify",
+    "After POST GET /api/announcement returns the newly created doc as current",
+    "Frontend renders heading 'Storefront Announcement', editor card, Current value card, Audit history section",
+    "Save flow: typing + Save -> warning Banner ('Saved to database. Shopify sync skipped — add credentials in backend/.env.') -> new row appears as first history item with 'Local only' attention badge -> Current value updates"
+  ],
+  "failed": [
+    {
+      "area": "frontend / testability",
+      "issue": "data-testid='announcement-text-input' and data-testid='announcement-save-btn' do not appear in the rendered DOM. @shopify/polaris TextField and Button do not forward arbitrary data-* props to their inner <textarea>/<button>. document.querySelector('[data-testid=...]') returns null for both.",
+      "evidence": "page.evaluate(\"document.querySelector('[data-testid=\\\"announcement-text-input\\\"]')\") returned null. Same for save-btn. Had to fall back to get_by_label('Announcement text') and get_by_role('button', name='Save announcement') to drive the UI. data-testid='history-row' and 'current-announcement-box' work fine (placed on <Box>).",
+      "priority": "MEDIUM"
+    }
+  ],
+  "action_items": [
+    "In /app/frontend/src/App.js wrap the Polaris <TextField> in a <div data-testid='announcement-text-input'> and the <Button> in a <div data-testid='announcement-save-btn'> (or attach the test ids to the inner DOM via Polaris's id prop + a sibling wrapper). This will make the documented testids usable by automated tests without changing UX."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}

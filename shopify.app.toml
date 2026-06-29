@@ -1,0 +1,21 @@
+# Shopify CLI app config. Run `shopify app dev` from /app to deploy the
+# theme app extension (extensions/announcement-banner) to your dev store.
+
+name = "announcement-app"
+client_id = "REPLACE_WITH_YOUR_SHOPIFY_CLIENT_ID"
+application_url = "https://your-deployed-admin-url.example.com"
+embedded = true
+
+[access_scopes]
+scopes = "write_metafields,read_metafields"
+
+[auth]
+redirect_urls = [
+  "https://your-deployed-admin-url.example.com/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-01"
+
+[build]
+include_config_on_deploy = true

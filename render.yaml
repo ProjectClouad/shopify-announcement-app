@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: shopify-announcement-server
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: yarn install
+    startCommand: node src/index.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: shopify_announcement
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: SHOPIFY_SHOP
+        sync: false
+      - key: SHOPIFY_ADMIN_TOKEN
+        sync: false
+      - key: SHOPIFY_API_VERSION
+        value: "2025-01"
